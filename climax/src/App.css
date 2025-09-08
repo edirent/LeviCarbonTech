@@ -208,3 +208,11 @@ a{ color: inherit; text-decoration: none; }
 .flow__svg{ display:block; width:100%; height:auto; }
 .flow__box{ color:#0b0c0f; font-size:14px; line-height:1.5; }
 .flow__box--light{ color:#fff; }
+/* 控制流程图图片大小 */
+.flow__img {
+  max-width: 800px;   /* 限制最大宽度，比如 800px */
+  width: 100%;        /* 默认占满容器 */
+  height: auto;       /* 保持比例缩放 */
+  display: block;     
+  margin: 0 auto;     /* 居中 */
+}
