@@ -92,3 +92,5 @@
 }
 .footer-links{ display:flex; gap:16px; }
 .footer a:hover{ color:#111; }
+
+html, body, #root { height: 100%; }

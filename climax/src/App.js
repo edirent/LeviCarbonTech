@@ -1,17 +1,19 @@
 // src/App.js — Levi Carbon Technology (Native-like, Pure CSS, polished)
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, Routes, Route } from "react-router-dom";
 import "./App.css";
 
+/** -------------------- Nav -------------------- */
 const Nav = () => {
   const items = [
     { label: "Credit Pools", href: "#credit" },
     { label: "Integration", href: "#integration" },
     { label: "Swap", href: "#swap" },
-    { label: "Docs", href: "/docs" }, // ← 使用真正路由
+    { label: "Docs", href: "/docs" }, // 使用真正路由
     { label: "Analytics", href: "#analytics" },
     { label: "Legacy V1", href: "#legacy" },
   ];
+
   return (
     <header className="nav">
       <div className="container nav__row">
@@ -57,6 +59,7 @@ const Nav = () => {
   );
 };
 
+/** -------------------- Hero -------------------- */
 const Hero = () => (
   <section className="section hero">
     <div className="container hero__wrap">
@@ -81,6 +84,7 @@ const Hero = () => (
   </section>
 );
 
+/** -------------------- Features -------------------- */
 const Feature = ({ title, desc }) => (
   <div className="card">
     <h3 className="card__title">{title}</h3>
@@ -119,6 +123,7 @@ const Features = () => {
   );
 };
 
+/** -------------------- Footer -------------------- */
 const Footer = () => (
   <footer className="footer">
     <div className="container footer__row">
@@ -130,13 +135,34 @@ const Footer = () => (
   </footer>
 );
 
+/** -------------------- Docs Page (inline) -------------------- */
+const Docs = () => (
+  <section className="section container" style={{ padding: "64px 0" }}>
+    <h1>Levi Carbon Docs</h1>
+    <p>在这里编写接入、合规、SPV 架构、RWA 发行、API、风控与分析等文档。</p>
+  </section>
+);
+
+/** -------------------- App -------------------- */
 export default function App() {
   return (
     <div className="page">
       <Nav />
       <main>
-        <Hero />
-        <Features />
+        <Routes>
+          {/* 首页 */}
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                <Features />
+              </>
+            }
+          />
+          {/* 文档页 */}
+          <Route path="/docs" element={<Docs />} />
+        </Routes>
       </main>
       <Footer />
     </div>

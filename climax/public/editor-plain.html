@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>GrapesJS Standalone</title>
+  <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
+  <style>
+    html,body{height:100%;margin:0}
+    #gjs{height:100vh;outline:1px dashed #ccc}
+  </style>
+</head>
+<body>
+  <div id="gjs"></div>
+  <script src="https://unpkg.com/grapesjs"></script>
+  <script>
+    const editor = grapesjs.init({
+      container: '#gjs',
+      height: '100vh',
+      fromElement: false,
+      storageManager: false,
+      components: `
+        <section style="padding:40px;text-align:center">
+          <h1>Hello GrapesJS 👋</h1>
+          <p>If you can read this, the editor mounted correctly.</p>
+        </section>
+      `,
+    });
+  </script>
+</body>
+</html>
